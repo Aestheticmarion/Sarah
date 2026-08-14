@@ -1,0 +1,255 @@
+:root{
+    --purple-deep:#2E1A47;
+    --purple-mid:#6B3FA0;
+    --purple-soft:#B79CED;
+    --blush:#F4C9E0;
+    --cream:#FBF7FF;
+    --ink:#1E1129;
+    --gold:#E8C46B;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,var(--purple-deep) 0%, #3E2360 45%, var(--cream) 45%, var(--cream) 100%);
+    background-attachment:fixed;
+    font-family:'Poppins',sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{font-family:'Cormorant Garamond',serif;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:78vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:6vh 6vw 4vh;
+    color:var(--cream);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-20%; left:50%;
+    width:140vw; height:140vw;
+    max-width:900px; max-height:900px;
+    transform:translateX(-50%);
+    background:radial-gradient(circle at 50% 30%, rgba(183,156,237,0.25), transparent 60%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-size:0.72rem;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--blush);
+    margin-bottom:1.1rem;
+    font-weight:500;
+    z-index:1;
+  }
+  .hero h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:clamp(2.6rem,7vw,5.2rem);
+    margin:0;
+    line-height:1.05;
+    z-index:1;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold);
+  }
+  .names{
+    margin-top:1.3rem;
+    font-size:clamp(1rem,2.5vw,1.3rem);
+    letter-spacing:0.04em;
+    color:var(--purple-soft);
+    z-index:1;
+  }
+  .names b{color:var(--cream); font-weight:600;}
+
+  /* moon phase strip — the day-by-day signature */
+  .moonstrip{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(3px,1vw,7px);
+    margin-top:3rem;
+    z-index:1;
+    flex-wrap:wrap;
+    max-width:640px;
+    padding:0 1rem;
+  }
+  .moon{
+    width:14px; height:14px;
+    border-radius:50%;
+    background:var(--purple-mid);
+    position:relative;
+    flex-shrink:0;
+  }
+  .moon.lit{background:var(--gold); box-shadow:0 0 8px rgba(232,196,107,0.7);}
+  .moonstrip-caption{
+    width:100%;
+    text-align:center;
+    font-size:0.68rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--purple-soft);
+    margin-top:0.9rem;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{
+    padding:5rem 6vw;
+    max-width:1000px;
+    margin:0 auto;
+  }
+  .section-head{
+    text-align:center;
+    margin-bottom:2.8rem;
+  }
+  .section-head .eyebrow{color:var(--purple-mid);}
+  .section-head h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2rem,4vw,2.8rem);
+    font-weight:600;
+    margin:0.3rem 0 0;
+    color:var(--purple-deep);
+  }
+
+  /* Gallery */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  .slot{
+    aspect-ratio:1/1;
+    border-radius:14px;
+    border:1.5px dashed var(--purple-soft);
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    overflow:hidden;
+    position:relative;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .slot:hover{transform:translateY(-3px); border-color:var(--purple-mid); box-shadow:0 10px 24px rgba(107,63,160,0.15);}
+  .slot:focus-visible{outline:2px solid var(--purple-mid); outline-offset:3px;}
+  .slot .plus{
+    font-size:1.8rem;
+    color:var(--purple-soft);
+    font-weight:300;
+  }
+  .slot img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    position:relative;
+  }
+  .slot video{
+    position:absolute;
+    inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .slot .remove{
+    position:absolute; top:6px; right:6px;
+    width:24px; height:24px;
+    border-radius:50%;
+    background:rgba(30,17,41,0.55);
+    color:#fff;
+    border:none;
+    font-size:0.85rem;
+    line-height:1;
+    cursor:pointer;
+    display:none;
+    align-items:center;
+    justify-content:center;
+  }
+  .slot:hover .remove{display:flex;}
+  @media (max-width:640px){
+    .gallery{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* Note */
+  .note-card{
+    background:#fff;
+    border-radius:20px;
+    padding:2.4rem 2rem;
+    box-shadow:0 14px 40px rgba(107,63,160,0.12);
+    text-align:center;
+  }
+  .note-card textarea{
+    width:100%;
+    min-height:110px;
+    border:none;
+    resize:vertical;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.35rem;
+    font-style:italic;
+    color:var(--purple-deep);
+    text-align:center;
+    line-height:1.5;
+    background:transparent;
+  }
+  .note-card textarea:focus{outline:none;}
+  .note-card textarea::placeholder{color:var(--purple-soft); opacity:0.8;}
+
+  footer{
+    text-align:center;
+    padding:3rem 6vw 5rem;
+    color:var(--purple-mid);
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+  }
+
+  /* Floating audio control */
+  .audio-fab{
+    position:fixed;
+    bottom:22px; right:22px;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .audio-btn{
+    width:52px; height:52px;
+    border-radius:50%;
+    border:none;
+    background:var(--purple-deep);
+    color:var(--cream);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 8px 22px rgba(46,26,71,0.35);
+    font-size:1.1rem;
+    transition:transform .2s ease;
+  }
+  .audio-btn:hover{transform:scale(1.06);}
+  .audio-btn:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+  .audio-label{
+    font-size:0.68rem;
+    background:#fff;
+    color:var(--purple-deep);
+    padding:6px 10px;
+    border-radius:10px;
+    box-shadow:0 6px 16px rgba(107,63,160,0.15);
+    max-width:150px;
+    display:none;
+  }
+  .audio-fab.has-track .audio-label{display:block;}
+  input[type="file"]{display:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .slot, .audio-btn{transition:none;}
+  }
